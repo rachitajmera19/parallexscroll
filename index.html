@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techfest IIT Bombay — Parallax Experience</title>
+  <meta name="description" content="A cinematic parallax scrolling experience inspired by Techfest IIT Bombay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="pageTop" class="page-top-anchor" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-orb" aria-hidden="true"></div>
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#pageTop" aria-label="Techfest home">
+      <span class="logo-shell">
+        <img src="./tflogo.1be231cbef38e5583459bde7b444c813.svg" alt="Techfest IIT Bombay" />
+      </span>
+      <span class="brand-copy">
+        <strong>TECHFEST</strong>
+        <small>IIT Bombay</small>
+      </span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="mainNav" aria-label="Primary navigation">
+      <a href="#rift">Rift</a>
+      <a href="#zones">Zones</a>
+      <a href="#arena">Arena</a>
+      <a href="#pulse">Pulse</a>
+      <a href="#portal">Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero panel" id="rift" data-theme="nebula">
+      <div class="layer hero-grid" data-depth="-0.18" aria-hidden="true"></div>
+      <div class="layer aurora aurora-one" data-depth="-0.32" aria-hidden="true"></div>
+      <div class="layer aurora aurora-two" data-depth="-0.48" aria-hidden="true"></div>
+      <div class="layer orbit-system" data-depth="0.20" aria-hidden="true">
+        <div class="planet planet-main"></div>
+        <div class="ring ring-a"></div>
+        <div class="ring ring-b"></div>
+        <div class="satellite satellite-a"></div>
+        <div class="satellite satellite-b"></div>
+        <div class="satellite satellite-c"></div>
+      </div>
+      <div class="layer floating-code code-a" data-depth="0.34" aria-hidden="true">01<br/>BUILD<br/>MOVE</div>
+      <div class="layer floating-code code-b" data-depth="0.46" aria-hidden="true">DEPTH<br/>SCROLL<br/>PARALLAX</div>
+
+      <div class="container hero-content reveal">
+        <p class="eyebrow">Techfest IIT Bombay presents</p>
+        <h1>Scroll into the<br><span>Future Machine.</span></h1>
+        <p class="hero-text">A cinematic parallax universe where foreground objects, deep-space layers, hologram panels, and motion fields shift at different speeds as you move through the experience.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#zones">Enter the experience</a>
+          <button class="btn ghost" id="chaosBtn" type="button">Activate chaos mode</button>
+        </div>
+        <div class="metrics" aria-label="Experience highlights">
+          <div><strong>05</strong><span>Scroll realms</span></div>
+          <div><strong>3D</strong><span>Layer depth</span></div>
+          <div><strong>∞</strong><span>Motion energy</span></div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+      </div>
+    </section>
+
+    <section class="panel lab-panel" id="zones">
+      <div class="layer deep-circuit" data-depth="-0.24" aria-hidden="true"></div>
+      <div class="layer prism prism-left" data-depth="0.35" aria-hidden="true"></div>
+      <div class="layer prism prism-right" data-depth="0.58" aria-hidden="true"></div>
+      <div class="container split">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Zone 01 / Discovery Tunnel</p>
+          <h2>Every section moves like a different layer of reality.</h2>
+          <p>Background grids drift slowly, neon prisms glide faster, and foreground capsules react instantly. The result is a clean but dramatic depth effect that feels alive while staying smooth.</p>
+        </div>
+        <div class="hologram-stack reveal">
+          <article class="holo-card tilt-card">
+            <span class="card-tag">Robotics</span>
+            <h3>Robo Arena</h3>
+            <p>Bots, builds, circuits and kinetic competition energy.</p>
+          </article>
+          <article class="holo-card tilt-card">
+            <span class="card-tag">AI + Code</span>
+            <h3>Hack Matrix</h3>
+            <p>Algorithms, prototypes, rapid ideas and digital problem solving.</p>
+          </article>
+          <article class="holo-card tilt-card">
+            <span class="card-tag">Innovation</span>
+            <h3>Future Expo</h3>
+            <p>Experience zones designed to pull visitors deeper with every scroll.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel arena-panel" id="arena">
+      <div class="layer arena-glow" data-depth="-0.30" aria-hidden="true"></div>
+      <div class="layer wire-sphere sphere-a" data-depth="0.18" aria-hidden="true"></div>
+      <div class="layer wire-sphere sphere-b" data-depth="0.44" aria-hidden="true"></div>
+      <div class="container center reveal">
+        <p class="eyebrow">Zone 02 / Interactive Objects</p>
+        <h2>Hover the event cores.</h2>
+        <p class="narrow">Each core behaves like a tiny floating object. Move your cursor and the panels tilt, glow, and push the page away from a flat website feel.</p>
+        <div class="core-grid">
+          <button class="core tilt-card" type="button" data-core="Build"><span></span><strong>Build</strong><small>Prototype battles</small></button>
+          <button class="core tilt-card" type="button" data-core="Compete"><span></span><strong>Compete</strong><small>Campus energy</small></button>
+          <button class="core tilt-card" type="button" data-core="Learn"><span></span><strong>Learn</strong><small>Workshops & ideas</small></button>
+          <button class="core tilt-card" type="button" data-core="Launch"><span></span><strong>Launch</strong><small>Future projects</small></button>
+        </div>
+        <div class="core-output" id="coreOutput">Select a core to charge the arena.</div>
+      </div>
+    </section>
+
+    <section class="panel pulse-panel" id="pulse">
+      <div class="layer crowd-wave wave-one" data-depth="0.18" aria-hidden="true"></div>
+      <div class="layer crowd-wave wave-two" data-depth="0.42" aria-hidden="true"></div>
+      <div class="layer vertical-beams" data-depth="-0.22" aria-hidden="true"></div>
+      <div class="container split reverse">
+        <div class="motion-board reveal">
+          <div class="timeline-line"></div>
+          <div class="timeline-step"><span>01</span><p>Hero opens with a moving starfield and logo-focused brand lockup.</p></div>
+          <div class="timeline-step"><span>02</span><p>Mid sections use independent parallax speeds for background, midground, and foreground.</p></div>
+          <div class="timeline-step"><span>03</span><p>Interactive objects add hover tilt, click feedback, and animated lighting.</p></div>
+          <div class="timeline-step"><span>04</span><p>Final portal compresses the journey into a high-energy call-to-action scene.</p></div>
+        </div>
+        <div class="section-copy reveal">
+          <p class="eyebrow">Zone 03 / Motion Architecture</p>
+          <h2>Not just pretty scrolling — controlled movement.</h2>
+          <p>The page uses a clear visual system: cosmic background, kinetic foreground, readable content blocks, and sharp transitions. It looks wild, but the experience stays clean and easy to follow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel portal-panel" id="portal">
+      <div class="layer portal-ring ring-outer" data-depth="0.18" aria-hidden="true"></div>
+      <div class="layer portal-ring ring-inner" data-depth="0.38" aria-hidden="true"></div>
+      <div class="layer meteor meteor-a" data-depth="0.54" aria-hidden="true"></div>
+      <div class="layer meteor meteor-b" data-depth="0.28" aria-hidden="true"></div>
+      <div class="container final-card reveal">
+        <div class="mini-logo">
+          <img src="./tflogo.1be231cbef38e5583459bde7b444c813.svg" alt="Techfest IIT Bombay" />
+        </div>
+        <p class="eyebrow">Final Zone / Launch Portal</p>
+        <h2>Built for a scroll that feels like an event.</h2>
+        <p>Clean enough to be professional. Loud enough to feel like Techfest. Every movement is intentional: depth, speed, hover, reveal, and flow.</p>
+        <a class="btn primary back-to-top" href="#pageTop">Replay the universe</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Parallax experience concept for Techfest IIT Bombay.</span>
+    <a class="back-to-top" id="backToTop" href="#pageTop" aria-label="Back to top">Back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
